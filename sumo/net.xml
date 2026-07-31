@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+  <nodes>
+    <node id="center" x="0" y="0" type="traffic_light"/>
+    <node id="north" x="0" y="100"/>
+    <node id="south" x="0" y="-100"/>
+    <node id="east" x="100" y="0"/>
+    <node id="west" x="-100" y="0"/>
+  </nodes>
+  <edges>
+    <edge id="north_in" from="north" to="center" numLanes="2" speed="13.89"/>
+    <edge id="south_in" from="south" to="center" numLanes="2" speed="13.89"/>
+    <edge id="east_in" from="east" to="center" numLanes="2" speed="13.89"/>
+    <edge id="west_in" from="west" to="center" numLanes="2" speed="13.89"/>
+    <edge id="north_out" from="center" to="north" numLanes="2" speed="13.89"/>
+    <edge id="south_out" from="center" to="south" numLanes="2" speed="13.89"/>
+    <edge id="east_out" from="center" to="east" numLanes="2" speed="13.89"/>
+    <edge id="west_out" from="center" to="west" numLanes="2" speed="13.89"/>
+  </edges>
+  <connections>
+    <connection from="north_in" to="south_out"/>
+    <connection from="north_in" to="east_out"/>
+    <connection from="north_in" to="west_out"/>
+    <connection from="south_in" to="north_out"/>
+    <connection from="south_in" to="east_out"/>
+    <connection from="south_in" to="west_out"/>
+    <connection from="east_in" to="north_out"/>
+    <connection from="east_in" to="south_out"/>
+    <connection from="east_in" to="west_out"/>
+    <connection from="west_in" to="north_out"/>
+    <connection from="west_in" to="south_out"/>
+    <connection from="west_in" to="east_out"/>
+  </connections>
+  <tlLogic id="center" type="static" programID="0" offset="0">
+    <phase duration="30" state="GGrrGGrr"/>
+    <phase duration="3" state="yyryyryr"/>
+    <phase duration="30" state="rrGGrrGG"/>
+    <phase duration="3" state="rryyrryy"/>
+  </tlLogic>
+</net></content>
+<parameter name="filePath">c:\Users\hp\OneDrive\Desktop\New folder\sumo\net.net.xml
